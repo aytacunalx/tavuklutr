@@ -812,6 +812,26 @@
             overflow: hidden;
             box-shadow: var(--shadow-sm);
             transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-promo-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+            z-index: 2;
         }
 
         .product-card:hover {
@@ -1275,7 +1295,7 @@
             color: #fff;
             font-size: 13px;
             font-weight: 600;
-            padding: 10px 20px;
+            padding: 10px 44px 10px 20px;
             text-align: center;
             position: fixed;
             top: 0;
@@ -1285,8 +1305,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
             transition: transform 0.3s ease;
         }
 
@@ -1296,13 +1317,53 @@
             font-weight: 800;
         }
 
+        .top-bar-promo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff !important;
+            font-weight: 600 !important;
+            transition: opacity 0.2s ease;
+        }
+
+        .top-bar-promo:hover {
+            opacity: 0.92;
+        }
+
+        .top-bar-pill {
+            background: var(--orange);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .top-bar-cta {
+            color: #FFD700;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .top-bar-divider {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
         .top-bar-close {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
             background: none;
             border: none;
             color: rgba(255, 255, 255, 0.6);
             cursor: pointer;
             font-size: 18px;
-            padding: 0 5px;
+            padding: 4px 6px;
             line-height: 1;
         }
 
@@ -1312,28 +1373,25 @@
 
         /* Adjustments when Top Bar is active */
         body.with-top-bar nav {
-            top: 40px;
+            top: var(--top-bar-height, 42px);
             transition: top 0.3s ease;
         }
 
         body.with-top-bar .hero {
-            margin-top: 112px;
+            margin-top: calc(72px + var(--top-bar-height, 42px));
             transition: margin-top 0.3s ease;
         }
 
         @media (max-width: 768px) {
             .top-bar {
-                font-size: 11px;
-                padding: 8px;
-                gap: 10px;
+                font-size: 11.5px;
+                padding: 8px 34px 8px 12px;
+                gap: 4px 10px;
             }
 
-            body.with-top-bar nav {
-                top: 36px;
-            }
-
-            body.with-top-bar .hero {
-                margin-top: 100px;
+            .top-bar-divider,
+            .top-bar-phone {
+                display: none;
             }
         }
 
@@ -1472,6 +1530,606 @@
                 transform: translateY(-10px) rotate(3deg);
             }
         }
+
+        /* Hero Campaign Teaser Pill */
+        .hero-campaign-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+            padding: 10px 18px;
+            background: var(--white);
+            border: 1.5px solid rgba(255, 107, 53, 0.28);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out 0.55s both;
+        }
+
+        .hero-campaign-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--orange);
+            box-shadow: 0 10px 26px rgba(255, 107, 53, 0.18);
+        }
+
+        .hero-campaign-tag {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .hero-campaign-pill strong {
+            color: var(--orange);
+            font-weight: 800;
+        }
+
+        .hero-campaign-arrow {
+            color: var(--orange);
+            transition: transform 0.25s ease;
+        }
+
+        .hero-campaign-pill:hover .hero-campaign-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Tabak Campaign Showcase Section */
+        .tabak-campaign-section {
+            padding: 56px 24px 32px;
+            background: var(--bg-soft);
+            scroll-margin-top: 120px;
+        }
+
+        .tabak-campaign-card {
+            max-width: 1160px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1A1A1A 0%, #241813 55%, #341A0F 100%);
+            border-radius: var(--radius-xl);
+            padding: 52px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 44px;
+            align-items: center;
+            border: 1.5px solid rgba(255, 107, 53, 0.28);
+            box-shadow: 0 24px 60px rgba(26, 26, 26, 0.16);
+        }
+
+        .tabak-campaign-card::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -80px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.34) 0%, rgba(255, 107, 53, 0.08) 45%, transparent 72%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .tabak-campaign-card::after {
+            content: '';
+            position: absolute;
+            bottom: -140px;
+            left: -80px;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .tc-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+        }
+
+        .tc-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tc-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFD700;
+            color: #1A1A1A;
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 7px 15px;
+            border-radius: 50px;
+            box-shadow: 0 6px 18px rgba(255, 215, 0, 0.22);
+        }
+
+        .tc-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .tc-live-pill.is-active-day {
+            background: rgba(37, 211, 102, 0.18);
+            color: #6EF2A0;
+            border-color: rgba(37, 211, 102, 0.42);
+        }
+
+        .tc-live-pill.is-tomorrow {
+            background: rgba(255, 107, 53, 0.2);
+            color: #FFB394;
+            border-color: rgba(255, 107, 53, 0.45);
+        }
+
+        .tc-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .tc-content h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(32px, 4.6vw, 54px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .tc-highlight {
+            display: block;
+            background: linear-gradient(135deg, var(--orange) 0%, #FFB347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tc-subtitle {
+            font-size: clamp(15px, 2vw, 18px);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 520px;
+        }
+
+        .tc-subtitle strong {
+            color: var(--white);
+        }
+
+        /* Weekly Day Strip */
+        .tc-week-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: rgba(255, 255, 255, 0.58);
+            margin-bottom: 10px;
+        }
+
+        .tc-week-strip {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 22px;
+            max-width: 490px;
+        }
+
+        .tc-day {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 10px 4px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tc-day-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .tc-day-tag {
+            font-size: 10px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.25);
+            line-height: 1;
+        }
+
+        .tc-day.is-promo {
+            background: linear-gradient(160deg, var(--orange), var(--orange-dark));
+            border-color: rgba(255, 180, 120, 0.55);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .tc-day.is-promo .tc-day-name {
+            color: var(--white);
+        }
+
+        .tc-day.is-promo .tc-day-tag {
+            color: #1A1A1A;
+            background: #FFD700;
+            padding: 2px 6px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tc-day.is-today {
+            box-shadow: 0 0 0 2px #FFD700;
+        }
+
+        .tc-day.is-promo.is-today {
+            box-shadow: 0 0 0 2px #FFD700, 0 10px 26px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Eligible Service Channels */
+        .tc-channels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .tc-channel {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .tc-channel i {
+            color: var(--orange-light);
+            font-size: 15px;
+        }
+
+        /* Campaign Action Buttons */
+        .tc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .tc-btn-primary {
+            padding: 14px 26px;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .tc-btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 22px;
+            border-radius: var(--radius-md);
+            background: #25D366;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.28);
+        }
+
+        .tc-btn-whatsapp:hover {
+            background: #20bd5a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        .tc-btn-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .tc-btn-map:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-3px);
+        }
+
+        .tc-footnote {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.56);
+            line-height: 1.5;
+        }
+
+        /* Visual Column */
+        .tc-visual {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tc-visual-frame {
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+            background: var(--orange);
+        }
+
+        .tc-visual-frame img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            object-position: center 58%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tabak-campaign-card:hover .tc-visual-frame img {
+            transform: scale(1.04);
+        }
+
+        .tc-discount-seal {
+            position: absolute;
+            top: -18px;
+            right: -14px;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #FFD700, #FFB300);
+            color: #1A1A1A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 0 5px rgba(26, 26, 26, 0.85);
+            transform: rotate(8deg);
+            z-index: 4;
+            animation: sealFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes sealFloat {
+            0%, 100% {
+                transform: rotate(8deg) translateY(0);
+            }
+            50% {
+                transform: rotate(5deg) translateY(-6px);
+            }
+        }
+
+        .tc-seal-top {
+            font-family: 'Outfit', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .tc-seal-big {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .tc-seal-bottom {
+            font-family: 'Outfit', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .tc-price-card {
+            margin-top: -28px;
+            margin-left: 16px;
+            margin-right: 16px;
+            position: relative;
+            z-index: 3;
+            background: rgba(250, 250, 248, 0.98);
+            color: var(--text-dark);
+            border-radius: 18px;
+            padding: 16px 20px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .tc-price-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .tc-price-kicker {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--orange);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tc-price-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .tc-price-sub {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .tc-price-numbers {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .tc-price-old {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .tc-price-new {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .tc-price-save {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1da851;
+            margin-top: 3px;
+        }
+
+        @media (max-width: 960px) {
+            .tabak-campaign-card {
+                grid-template-columns: 1fr;
+                padding: 36px 28px;
+                gap: 32px;
+            }
+
+            .tc-visual {
+                order: -1;
+            }
+
+            .tc-visual-frame img {
+                height: 250px;
+            }
+
+            .tc-discount-seal {
+                top: -12px;
+                right: -6px;
+                width: 96px;
+                height: 96px;
+            }
+
+            .tc-seal-big {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .tabak-campaign-section {
+                padding: 36px 16px 24px;
+            }
+
+            .tabak-campaign-card {
+                padding: 26px 20px;
+                border-radius: 24px;
+            }
+
+            .tc-visual-frame img {
+                height: 210px;
+            }
+
+            .tc-price-card {
+                margin-left: 8px;
+                margin-right: 8px;
+                padding: 14px 16px;
+            }
+
+            .tc-price-new {
+                font-size: 22px;
+            }
+
+            .tc-week-strip {
+                gap: 5px;
+            }
+
+            .tc-day {
+                padding: 8px 2px;
+                border-radius: 10px;
+            }
+
+            .tc-day-name {
+                font-size: 11.5px;
+            }
+
+            .tc-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tc-btn-primary,
+            .tc-btn-whatsapp,
+            .tc-btn-map {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .hero-campaign-pill {
+                font-size: 12.5px;
+                padding: 9px 14px;
+                border-radius: 18px;
+            }
+        }
     </style>
 </head>
 
@@ -1485,8 +2143,14 @@
 
     <!-- Top Notification Bar -->
     <div class="top-bar" id="topBar">
-        <span>🛵 Paket Servis: <a href="tel:+905313709574">0531 370 95 74</a></span>
-        <button class="top-bar-close" onclick="closeTopBar()">×</button>
+        <a href="#tabak-kampanya" class="top-bar-promo" onclick="scrollToCampaign(event)">
+            <span class="top-bar-pill">Yeni Kampanya</span>
+            <span>Pzt &amp; Prş: 2. Tavuklu Tabak %50 İndirimli!</span>
+            <span class="top-bar-cta">İncele →</span>
+        </a>
+        <span class="top-bar-divider">|</span>
+        <span class="top-bar-phone">🛵 Paket Servis: <a href="tel:+905313709574">0531 370 95 74</a></span>
+        <button class="top-bar-close" onclick="closeTopBar()" aria-label="Bildirimi kapat">×</button>
     </div>
 
     <!-- Navigation -->
@@ -1517,6 +2181,11 @@
                         class="fa-solid fa-drumstick-bite"></i></button>
                 <button class="btn btn-secondary" onclick="scrollToFeatures()">Neden Biz?</button>
             </div>
+            <a href="#tabak-kampanya" class="hero-campaign-pill" onclick="scrollToCampaign(event)">
+                <span class="hero-campaign-tag"><i class="fa-solid fa-percent"></i> Pzt &amp; Prş</span>
+                <span>Restoran &amp; Gel-Al'da <strong>2. Tavuklu Tabak %50 İndirimli</strong></span>
+                <i class="fa-solid fa-arrow-right hero-campaign-arrow"></i>
+            </a>
         </div>
 
         <div class="hero-visual">
@@ -1554,6 +2223,8 @@
     <div class="marquee-section">
         <div class="marquee-track">
             <!-- İçerik sürekli döngü için iki kez tekrarlanır -->
+            <span class="marquee-item"><i class="fa-solid fa-percent"></i> PZT &amp; PRŞ 2. TAVUKLU TABAK %50 İNDİRİMLİ</span>
+            <span class="marquee-item">•</span>
             <span class="marquee-item"><i class="fa-solid fa-fire"></i> MUSTAFAKEMALPAŞA'NIN EN İYİSİ</span>
             <span class="marquee-item">•</span>
             <span class="marquee-item"><i class="fa-solid fa-drumstick-bite"></i> TABAK VE EKMEK ARASI</span>
@@ -1565,6 +2236,8 @@
             <span class="marquee-item"><i class="fa-solid fa-rocket"></i> HIZLI PAKET SERVİS</span>
             <span class="marquee-item">•</span>
             <!-- Tekrar (Loop için gerekli) -->
+            <span class="marquee-item"><i class="fa-solid fa-percent"></i> PZT &amp; PRŞ 2. TAVUKLU TABAK %50 İNDİRİMLİ</span>
+            <span class="marquee-item">•</span>
             <span class="marquee-item"><i class="fa-solid fa-fire"></i> MUSTAFAKEMALPAŞA'NIN EN İYİSİ</span>
             <span class="marquee-item">•</span>
             <span class="marquee-item"><i class="fa-solid fa-drumstick-bite"></i> TABAK VE EKMEK ARASI</span>
@@ -1577,6 +2250,116 @@
             <span class="marquee-item">•</span>
         </div>
     </div>
+
+    <!-- Tabak Campaign Section -->
+    <section class="tabak-campaign-section" id="tabak-kampanya">
+        <div class="tabak-campaign-card">
+            <div class="tc-content">
+                <div class="tc-badge-row">
+                    <span class="tc-eyebrow"><i class="fa-solid fa-fire"></i> HAFTALIK KAMPANYA</span>
+                    <span class="tc-live-pill" id="campaign-live-status">
+                        <span class="tc-live-dot"></span>
+                        <span>Pazartesi &amp; Perşembe</span>
+                    </span>
+                </div>
+
+                <h2>
+                    İkinci Tavuklu Tabak
+                    <span class="tc-highlight">%50 İndirimli!</span>
+                </h2>
+
+                <p class="tc-subtitle">
+                    <strong>Pazartesi ve Perşembe</strong> günleri arkadaşını kap gel! Restoran ve Gel-Al
+                    siparişlerinde dilediğin ikinci Tavuklu Tabak yarı fiyatına.
+                </p>
+
+                <div class="tc-week-label">Kampanya Günleri</div>
+                <div class="tc-week-strip" id="campaign-week-strip">
+                    <div class="tc-day is-promo" data-day="1">
+                        <span class="tc-day-name">Pzt</span>
+                        <span class="tc-day-tag">%50</span>
+                    </div>
+                    <div class="tc-day" data-day="2">
+                        <span class="tc-day-name">Sal</span>
+                        <span class="tc-day-tag">—</span>
+                    </div>
+                    <div class="tc-day" data-day="3">
+                        <span class="tc-day-name">Çar</span>
+                        <span class="tc-day-tag">—</span>
+                    </div>
+                    <div class="tc-day is-promo" data-day="4">
+                        <span class="tc-day-name">Per</span>
+                        <span class="tc-day-tag">%50</span>
+                    </div>
+                    <div class="tc-day" data-day="5">
+                        <span class="tc-day-name">Cum</span>
+                        <span class="tc-day-tag">—</span>
+                    </div>
+                    <div class="tc-day" data-day="6">
+                        <span class="tc-day-name">Cmt</span>
+                        <span class="tc-day-tag">—</span>
+                    </div>
+                    <div class="tc-day" data-day="0">
+                        <span class="tc-day-name">Paz</span>
+                        <span class="tc-day-tag">—</span>
+                    </div>
+                </div>
+
+                <div class="tc-channels">
+                    <div class="tc-channel">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Restoran Siparişleri</span>
+                    </div>
+                    <div class="tc-channel">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Gel-Al Siparişleri</span>
+                    </div>
+                </div>
+
+                <div class="tc-actions">
+                    <a href="menu/#tabak" class="btn btn-primary tc-btn-primary">
+                        <i class="fa-solid fa-utensils"></i> Tabak Menülerini Gör
+                    </a>
+                    <a href="https://wa.me/?text=Kanka%20Tavuklu%27da%20Pazartesi%20ve%20Per%C5%9Fembe%20g%C3%BCnleri%20restoran%20ve%20gel-al%20sipari%C5%9Flerinde%202.%20Tavuklu%20Tabak%20%2550%20indirimliymi%C5%9F!%20Gidelim%20mi%3F%20https%3A%2F%2Ftavuklu.tr"
+                        target="_blank" rel="noopener noreferrer" class="tc-btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Arkadaşına Gönder
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=V%C4%B1raca+Mah.+Benli+Ahmet+Sk.+No:3/A+Mustafakemalpa%C5%9Fa/BURSA"
+                        target="_blank" rel="noopener noreferrer" class="tc-btn-map">
+                        <i class="fa-solid fa-location-dot"></i> Yol Tarifi
+                    </a>
+                </div>
+
+                <p class="tc-footnote">
+                    *Her Pazartesi ve Perşembe günleri, yalnızca Restoran ve Gel-Al siparişlerinde tüm Tavuklu Tabak
+                    çeşitlerinde geçerlidir. Paket serviste geçerli değildir.
+                </p>
+            </div>
+
+            <div class="tc-visual">
+                <div class="tc-discount-seal" aria-hidden="true">
+                    <span class="tc-seal-top">2. TABAK</span>
+                    <span class="tc-seal-big">%50</span>
+                    <span class="tc-seal-bottom">İNDİRİM</span>
+                </div>
+                <div class="tc-visual-frame">
+                    <img src="img/tabak.jpeg" alt="Tavuklu Tabak Kampanyası - 2. Tabak %50 İndirimli">
+                </div>
+                <div class="tc-price-card">
+                    <div class="tc-price-meta">
+                        <span class="tc-price-kicker">2. Tabak Fırsat Fiyatı</span>
+                        <span class="tc-price-title">Tavuklu Tabak Çeşitleri</span>
+                        <span class="tc-price-sub">Örn: 270₺ tabakta 2. tabak yarı fiyatına</span>
+                    </div>
+                    <div class="tc-price-numbers">
+                        <span class="tc-price-old">270₺</span>
+                        <span class="tc-price-new">135₺</span>
+                        <span class="tc-price-save">135₺ tasarruf</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Product Slider Section -->
     <section class="product-slider" id="products">
@@ -1603,6 +2386,7 @@
                     </div>
                     <!-- Product 2 -->
                     <div class="product-card">
+                        <span class="product-promo-tag"><i class="fa-solid fa-percent"></i> Pzt &amp; Prş 2. Tabak %50</span>
                         <img src="img/tabak.jpeg" alt="Tabak" class="product-image">
                         <div class="product-info">
                             <h3>Tavuklu Tabak Köri</h3>
@@ -1730,6 +2514,16 @@
         <div class="faq-container">
             <div class="faq-item">
                 <button class="faq-question">
+                    Pazartesi &amp; Perşembe 2. Tavuklu Tabak %50 indirim kampanyası nasıl geçerli?
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    Her Pazartesi ve Perşembe günleri restoranımızda veya Gel-Al olarak verdiğiniz siparişlerde ikinci
+                    Tavuklu Tabak %50 indirimli olarak sunulur. Kampanya paket servis siparişlerinde geçerli değildir.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
                     Paket servis bölgeleriniz nereler?
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
@@ -1744,8 +2538,8 @@
                     <i class="fa-solid fa-chevron-down faq-icon"></i>
                 </button>
                 <div class="faq-answer">
-                    Haftanın her günü 11:30 - 24:00 saatleri arasında hizmetinizdeyiz. Pazar günleri açılış saatimiz
-                    13:00. Gece acıkmaları için buradayız!
+                    Pazartesi - Cuma günleri 11:30 - 22:00, Pazar günleri ise 13:00 - 22:00 saatleri arasında
+                    hizmetinizdeyiz. Cumartesi günleri kapalıyız.
                 </div>
             </div>
             <div class="faq-item">
@@ -1806,12 +2600,16 @@
                 <h3><i class="fa-solid fa-clock" style="color: var(--orange);"></i> Çalışma Saatleri</h3>
                 <table class="hours-table">
                     <tr>
-                        <td>Pazartesi - Cumartesi</td>
-                        <td>11:30 - 00:00</td>
+                        <td>Pazartesi - Cuma</td>
+                        <td>11:30 - 22:00</td>
+                    </tr>
+                    <tr>
+                        <td>Cumartesi</td>
+                        <td style="color: #ff6b6b;">Kapalı</td>
                     </tr>
                     <tr>
                         <td>Pazar</td>
-                        <td>13:00 - 00:00</td>
+                        <td>13:00 - 22:00</td>
                     </tr>
                 </table>
             </div>
@@ -1917,6 +2715,17 @@
             document.getElementById('features').scrollIntoView({
                 behavior: 'smooth'
             });
+        }
+
+        function scrollToCampaign(e) {
+            if (e) e.preventDefault();
+            const campaignEl = document.getElementById('tabak-kampanya');
+            if (campaignEl) {
+                campaignEl.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         }
 
         function goToMenu() {
@@ -2047,6 +2856,17 @@
 
         if (statsSection) statsObserver.observe(statsSection);
 
+        // Sync Top Bar Height for Responsive Nav Offset
+        function syncTopBarOffset() {
+            const topBar = document.getElementById('topBar');
+            if (topBar && document.body.classList.contains('with-top-bar')) {
+                document.documentElement.style.setProperty('--top-bar-height', `${topBar.offsetHeight}px`);
+            }
+        }
+
+        syncTopBarOffset();
+        window.addEventListener('resize', syncTopBarOffset);
+
         // Close Top Bar Function
         function closeTopBar() {
             const topBar = document.getElementById('topBar');
@@ -2054,44 +2874,89 @@
             document.body.classList.remove('with-top-bar');
         }
 
+        // Dynamic Campaign Day Status (Pazartesi = 1, Perşembe = 4)
+        function updateCampaignDayStatus() {
+            const today = new Date().getDay();
+            const promoDays = [1, 4]; // Pazartesi, Perşembe
+            const statusEl = document.getElementById('campaign-live-status');
+            const weekStrip = document.getElementById('campaign-week-strip');
+
+            if (weekStrip) {
+                weekStrip.querySelectorAll('.tc-day').forEach(dayEl => {
+                    dayEl.classList.toggle('is-today', Number(dayEl.dataset.day) === today);
+                });
+            }
+
+            if (!statusEl) return;
+
+            if (promoDays.includes(today)) {
+                statusEl.className = 'tc-live-pill is-active-day';
+                statusEl.innerHTML = '<span class="tc-live-dot"></span><span>Bugün Kampanya Günü!</span>';
+            } else {
+                const daysToMonday = (1 - today + 7) % 7 || 7;
+                const daysToThursday = (4 - today + 7) % 7 || 7;
+                const nextDays = Math.min(daysToMonday, daysToThursday);
+                const nextDayName = daysToMonday < daysToThursday ? 'Pazartesi' : 'Perşembe';
+
+                if (nextDays === 1) {
+                    statusEl.className = 'tc-live-pill is-tomorrow';
+                    statusEl.innerHTML = `<span class="tc-live-dot"></span><span>Yarın Kampanya Günü! (${nextDayName})</span>`;
+                } else {
+                    statusEl.className = 'tc-live-pill';
+                    statusEl.innerHTML = `<i class="fa-regular fa-calendar"></i><span>Sonraki: ${nextDayName} (${nextDays} gün)</span>`;
+                }
+            }
+        }
+
+        updateCampaignDayStatus();
+
         // Restaurant Status Logic
         function updateStatus() {
             const now = new Date();
-            const day = now.getDay(); // 0 = Pazar
+            const day = now.getDay(); // 0 = Pazar, 6 = Cumartesi
             const minutes = now.getHours() * 60 + now.getMinutes();
 
-            // Pazar: 13:00 (780 dk) - 24:00 (1440 dk)
-            // Diğer: 11:30 (690 dk) - 24:00 (1440 dk)
+            // Cumartesi: Kapalı
+            // Pazar: 13:00 (780 dk) - 22:00 (1320 dk)
+            // Pazartesi - Cuma: 11:30 (690 dk) - 22:00 (1320 dk)
             const openTime = day === 0 ? 780 : 690;
-            const closeTime = 1440; // 24:00
+            const closeTime = 1320; // 22:00
 
             const statusEl = document.getElementById('restaurant-status');
 
-            if (minutes >= openTime && minutes < closeTime) {
+            if (day !== 6 && minutes >= openTime && minutes < closeTime) {
                 statusEl.className = 'status-badge status-open';
                 statusEl.innerHTML = '<span class="status-dot"></span> <span>Şu an Açığız</span>';
             } else {
                 statusEl.className = 'status-badge status-closed';
-                const openHour = Math.floor(openTime / 60);
-                const openMinute = openTime % 60;
-                const timeStr = `${openHour}:${openMinute.toString().padStart(2, '0')}`;
-                statusEl.innerHTML = `<span class="status-dot"></span> <span>Kapalı (Açılış: ${timeStr})</span>`;
+                let nextOpenLabel = 'Açılış: 11:30';
+
+                if (day === 6 || (day === 5 && minutes >= closeTime)) {
+                    nextOpenLabel = 'Pazar 13:00';
+                } else if (day === 0 && minutes < openTime) {
+                    nextOpenLabel = 'Açılış: 13:00';
+                }
+
+                statusEl.innerHTML = `<span class="status-dot"></span> <span>Kapalı (${nextOpenLabel})</span>`;
             }
         }
 
         updateStatus();
         setInterval(updateStatus, 60000); // Her dakika güncelle
 
-        // Holiday Modal Logic
+        // Holiday Modal Logic (guarded if modal element is absent)
         window.addEventListener('load', () => {
+            const holidayModal = document.getElementById('holidayModal');
+            if (!holidayModal) return;
             setTimeout(() => {
-                document.getElementById('holidayModal').classList.add('active');
+                holidayModal.classList.add('active');
                 createConfetti();
-            }, 2500); // Preloader'dan hemen sonra
+            }, 2500);
         });
 
         function createConfetti() {
             const modalContent = document.querySelector('.modal-content');
+            if (!modalContent) return;
             const colors = ['#FF6B35', '#FFD700', '#FF8A5B', '#4CAF50', '#2196F3'];
 
             for (let i = 0; i < 50; i++) {
@@ -2108,7 +2973,8 @@
         }
 
         function closeModal() {
-            document.getElementById('holidayModal').classList.remove('active');
+            const holidayModal = document.getElementById('holidayModal');
+            if (holidayModal) holidayModal.classList.remove('active');
         }
     </script>
 </body>

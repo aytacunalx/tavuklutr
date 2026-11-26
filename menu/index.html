@@ -58,6 +58,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'DM Sans', sans-serif;
             background-color: var(--bg-soft);
@@ -732,6 +736,257 @@
             color: var(--text-gray);
             line-height: 1.5;
         }
+
+        /* Menu Campaign Header Banner */
+        .menu-campaign-banner {
+            max-width: 780px;
+            margin: 24px auto 0;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D1911 100%);
+            color: var(--white);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            text-decoration: none;
+            border: 1.5px solid rgba(255, 107, 53, 0.35);
+            box-shadow: 0 10px 28px rgba(26, 26, 26, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .menu-campaign-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(255, 107, 53, 0.22);
+        }
+
+        .menu-campaign-pill {
+            background: #FFD700;
+            color: #1A1A1A;
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .menu-campaign-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.94);
+        }
+
+        .menu-campaign-text strong {
+            color: var(--orange-light);
+        }
+
+        .menu-campaign-link {
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFD700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Category Tab Promo Pill */
+        .cat-promo-pill {
+            background: var(--orange);
+            color: var(--white);
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 800;
+            margin-left: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .cat-btn:hover .cat-promo-pill,
+        .cat-btn.active .cat-promo-pill {
+            background: #FFD700;
+            color: #1A1A1A;
+        }
+
+        /* Tabak Section Campaign Strip */
+        .tabak-promo-strip {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2A1710 100%);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px 24px;
+            border: 1.5px solid rgba(255, 107, 53, 0.32);
+            box-shadow: 0 12px 30px rgba(26, 26, 26, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tabak-promo-strip::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.28) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .tabak-promo-left {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 360px;
+        }
+
+        .tabak-promo-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tabak-promo-tag {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tabak-promo-live {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tabak-promo-live.is-active {
+            background: rgba(37, 211, 102, 0.2);
+            color: #6EF2A0;
+            border: 1px solid rgba(37, 211, 102, 0.4);
+        }
+
+        .tabak-promo-strip h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .tabak-promo-strip h3 span {
+            color: #FFD700;
+        }
+
+        .tabak-promo-strip p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+        }
+
+        .tabak-promo-right {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .tabak-promo-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .tabak-promo-chip i {
+            color: var(--orange-light);
+        }
+
+        /* Product Details Modal Campaign Callout */
+        .modal-campaign-box {
+            background: linear-gradient(135deg, #FFF3ED 0%, #FFF9F5 100%);
+            border: 1.5px solid rgba(255, 107, 53, 0.35);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-campaign-info {
+            font-size: 13px;
+            color: var(--text-dark);
+            line-height: 1.45;
+        }
+
+        .modal-campaign-info strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            color: var(--orange-dark);
+            margin-bottom: 2px;
+        }
+
+        .modal-campaign-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--orange);
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .modal-campaign-price span {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .menu-campaign-banner {
+                border-radius: 18px;
+                padding: 12px 16px;
+                text-align: center;
+            }
+
+            .tabak-promo-strip {
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 
@@ -755,6 +1010,11 @@
     <header class="menu-header">
         <h1>Menü & Fiyatlar</h1>
         <p>Şehrin en iyi lezzetlerini keşfet. Taze, sıcak ve bol soslu.</p>
+        <a href="#tabak" class="menu-campaign-banner">
+            <span class="menu-campaign-pill"><i class="fa-solid fa-percent"></i> Pzt &amp; Prş</span>
+            <span class="menu-campaign-text">Restoran &amp; Gel-Al'da <strong>2. Tavuklu Tabak %50 İndirimli!</strong></span>
+            <span class="menu-campaign-link">Tabakları Gör <i class="fa-solid fa-arrow-down"></i></span>
+        </a>
     </header>
 
     <!-- Category Navigation -->
@@ -763,7 +1023,7 @@
             <a href="#popular" class="cat-btn active"><i class="fa-solid fa-star"></i> Popüler</a>
             <a href="#avantaj" class="cat-btn"><i class="fa-solid fa-fire"></i> Avantaj Menü</a>
             <a href="#ekmek" class="cat-btn"><i class="fa-solid fa-bread-slice"></i> Ekmek Arası</a>
-            <a href="#tabak" class="cat-btn"><i class="fa-solid fa-utensils"></i> Tabak</a>
+            <a href="#tabak" class="cat-btn"><i class="fa-solid fa-utensils"></i> Tabak <span class="cat-promo-pill">%50</span></a>
             <a href="#pilav" class="cat-btn"><i class="fa-solid fa-bowl-rice"></i> Tavuklu Pilav <span
                     style="background: var(--orange); color: white; font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 800; margin-left: 4px;">YENİ</span></a>
             <a href="#burger" class="cat-btn"><i class="fa-solid fa-burger"></i> Burger</a>
@@ -826,6 +1086,20 @@
             <div class="section-title"><i class="fa-solid fa-utensils" style="color: var(--orange);"></i> Tabak Menüler
             </div>
             <img src="../img/tabak.jpeg" alt="Tavuklu Tabak" class="section-hero-image">
+            <div class="tabak-promo-strip">
+                <div class="tabak-promo-left">
+                    <div class="tabak-promo-badges">
+                        <span class="tabak-promo-tag"><i class="fa-solid fa-fire"></i> Pazartesi &amp; Perşembe Kampanyası</span>
+                        <span class="tabak-promo-live" id="menu-campaign-live">Her Pzt &amp; Prş</span>
+                    </div>
+                    <h3>2. Tavuklu Tabak <span>%50 İndirimli!</span></h3>
+                    <p>Restoran ve Gel-Al siparişlerinde ikinci tabak yarı fiyatına (270₺ tabakta 135₺, 300₺ tabakta 150₺). Paket serviste geçerli değildir.</p>
+                </div>
+                <div class="tabak-promo-right">
+                    <div class="tabak-promo-chip"><i class="fa-solid fa-utensils"></i> Restoranda</div>
+                    <div class="tabak-promo-chip"><i class="fa-solid fa-bag-shopping"></i> Gel-Al</div>
+                </div>
+            </div>
             <div class="menu-grid" id="tabak-list"></div>
         </section>
 
@@ -949,6 +1223,8 @@
             </div>
 
             <p id="details-desc" style="color: var(--text-gray); margin-bottom: 20px; font-size: 15px;"></p>
+
+            <div id="details-campaign-box" class="modal-campaign-box" style="display: none;"></div>
 
             <div class="details-section">
                 <div class="details-header"><i class="fa-solid fa-list-ul" style="color: var(--orange);"></i>
@@ -1217,6 +1493,28 @@
 
             const ingredientsEl = document.getElementById('details-ingredients');
             const allergensEl = document.getElementById('details-allergens');
+            const campaignBoxEl = document.getElementById('details-campaign-box');
+
+            const isTabakEligible = category === 'tabak' || (category === 'popular' && /^Tavuklu Tabak\b/.test(item.title));
+            if (campaignBoxEl) {
+                const numericPrice = parseInt(String(item.price).replace(/[^0-9]/g, ''), 10);
+                if (isTabakEligible && !isNaN(numericPrice)) {
+                    const halfPrice = Math.round(numericPrice / 2);
+                    campaignBoxEl.innerHTML = `
+                        <div class="modal-campaign-info">
+                            <strong><i class="fa-solid fa-percent"></i> Pzt &amp; Prş Kampanyası</strong>
+                            Restoran &amp; Gel-Al siparişlerinde 2. Tavuklu Tabak %50 indirimli!
+                        </div>
+                        <div class="modal-campaign-price">
+                            ${halfPrice}₺
+                            <span>2. Tabak</span>
+                        </div>
+                    `;
+                    campaignBoxEl.style.display = 'flex';
+                } else {
+                    campaignBoxEl.style.display = 'none';
+                }
+            }
 
             if (category === 'icecek') {
                 ingredientsEl.parentElement.style.display = 'none';
@@ -1246,12 +1544,37 @@
         }
 
         // --- BAŞLATMA VE PRELOADER ---
+        function updateMenuCampaignStatus() {
+            const liveEl = document.getElementById('menu-campaign-live');
+            if (!liveEl) return;
+            const today = new Date().getDay();
+            if (today === 1 || today === 4) {
+                liveEl.classList.add('is-active');
+                liveEl.innerHTML = '<i class="fa-solid fa-circle" style="font-size: 7px;"></i> Bugün Geçerli!';
+            } else {
+                const daysToMon = (1 - today + 7) % 7 || 7;
+                const daysToThu = (4 - today + 7) % 7 || 7;
+                const nextDay = daysToMon < daysToThu ? 'Pazartesi' : 'Perşembe';
+                const nextCount = Math.min(daysToMon, daysToThu);
+                liveEl.innerHTML = nextCount === 1
+                    ? `<i class="fa-regular fa-clock"></i> Yarın Geçerli (${nextDay})`
+                    : `<i class="fa-regular fa-calendar"></i> Sonraki: ${nextDay}`;
+            }
+        }
+
         window.addEventListener('load', () => {
             renderMenu(); // İçeriği oluştur
+            updateMenuCampaignStatus();
 
             const preloader = document.getElementById('preloader');
             setTimeout(() => {
                 preloader.classList.add('loaded'); // Preloader'ı gizle
+                if (window.location.hash) {
+                    const targetSection = document.querySelector(window.location.hash);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
             }, 800);
 
             // Back to Top Visibility
